@@ -228,3 +228,14 @@
     if (event.key === "Escape") dropdowns.forEach((dropdown) => { dropdown.open = false; });
   });
 })();
+
+
+/* Phones: open the resume PDF on screen instead of a silent download */
+(() => {
+  if (!window.matchMedia("(pointer: coarse)").matches) return;
+  document.querySelectorAll('.resume-dropdown-menu a[href$=".pdf"]').forEach((link) => {
+    link.removeAttribute("download");
+    link.target = "_blank";
+    link.rel = "noopener";
+  });
+})();
