@@ -1291,3 +1291,91 @@
   opacity: 1;
   translate: 0 0;
 }
+
+
+
+/* ===== Purple stats band, aligned with the hero ===== */
+
+.price-of-place-page main {
+  overflow-x: clip;               /* stops the full-width purple from causing sideways scroll */
+}
+
+.price-of-place-page .case-hero {
+  padding-bottom: 0;              /* purple band sits right at the bottom of the hero */
+}
+
+.stats-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 48px;
+  margin-top: 64px;
+  padding: 56px 0 64px;
+  color: #fff;
+}
+
+/* full-width purple background behind the aligned content */
+.stats-band::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: #33088a;
+  z-index: -1;
+}
+
+.stat {
+  position: relative;
+}
+
+/* thin divider lines between the stats */
+.stat + .stat::before {
+  content: "";
+  position: absolute;
+  top: -56px;
+  bottom: -64px;
+  left: -24px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.stat-number {
+  margin: 0 0 16px;
+  font-size: clamp(40px, 4.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.stat-vs {
+  font-size: 0.5em;
+  opacity: 0.7;
+}
+
+.stat-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  opacity: 0.9;
+}
+
+@media (max-width: 900px) {
+  .stats-band {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 48px;
+  }
+  .stat:nth-child(3)::before {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .stats-band {
+    grid-template-columns: 1fr;
+  }
+  .stat + .stat::before {
+    display: none;
+  }
+}
