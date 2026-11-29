@@ -1,0 +1,5 @@
+[{"city_name":"Little Rock","state":"AR","total_properties":5,"avg_price":1007600.0,"avg_sqft":4148.0,"avg_price_per_sqft":244.9600000000000079,"sqft_for_one_million":4082.0},
+{"city_name":"Austin","state":"TX","total_properties":5,"avg_price":998502.0,"avg_sqft":2524.800000000000181,"avg_price_per_sqft":437.2900000000000204,"sqft_for_one_million":2287.0},
+{"city_name":"Miami","state":"FL","total_properties":5,"avg_price":985400.0,"avg_sqft":1928.40000000000009,"avg_price_per_sqft":552.5499999999999546,"sqft_for_one_million":1810.0},
+{"city_name":"San Francisco","state":"CA","total_properties":5,"avg_price":1021600.0,"avg_sqft":990.399999999999978,"avg_price_per_sqft":1035.0,"sqft_for_one_million":966.0},
+{"city_name":"New York","state":"NY","total_properties":5,"avg_price":988400.0,"avg_sqft":914.3999999999999773,"avg_price_per_sqft":1096.470000000000027,"sqft_for_one_million":912.0}]

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Price of Place: how far $1 million goes in five U.S. housing markets. Original research by Patricia Frogoso using SQL and interactive data visualization.">
+
+  <title>The Price of Place | Patricia Frogoso</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/project.css">
+  <link rel="stylesheet" href="../assets/css/price-of-place.css">
+</head>
+
+<body class="project-page price-of-place-page">
+
+  <!-- NAVIGATION -->
+  <header class="navbar" id="top">
+    <a href="../index.html" class="logo">Patricia Frogoso</a>
+
+    <nav aria-label="Main navigation">
+      <a href="../work.html">PORTFOLIO</a>
+      <a href="../about.html">ABOUT</a>
+      <a href="../resume.html">RESUME</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- INTRODUCTION -->
+    <section class="case-hero">
+
+      <a href="../work.html" class="case-back">← BACK TO WORK</a>
+
+      <span class="case-category">REAL ESTATE · DATA ANALYSIS · SQL RESEARCH</span>
+
+      <h1>The Price of Place</h1>
+
+      <p class="case-subtitle">
+        How much home does $1 million buy? About <strong>4,082 sq ft</strong>
+        in Little Rock, but only <strong>912 sq ft</strong> in New York.
+      </p>
+
+      <div class="case-meta">
+        <div><span>ROLE</span><p>Independent Researcher</p></div>
+        <div><span>YEAR</span><p>2026</p></div>
+        <div><span>DATA</span><p>25 listings · 5 markets</p></div>
+        <div><span>TOOLS</span><p>SQLite, SQL, JavaScript</p></div>
+      </div>
+
+    </section>
+
+
+    <!-- KEY FINDINGS -->
+    <section class="pp-findings" aria-label="Key findings">
+
+      <article class="pp-finding">
+        <strong><span data-count="4.5" data-decimals="1">4.5</span>×</strong>
+        <p>more living space for $1M in Little Rock than in New York.</p>
+      </article>
+
+      <article class="pp-finding">
+        <strong>$<span data-count="1096">1,096</span></strong>
+        <p>per square foot in New York, compared with $245 in Little Rock.</p>
+      </article>
+
+      <article class="pp-finding">
+        <strong>Condo <span class="pp-vs">vs.</span> house</strong>
+        <p>$1M bought only condos in New York and San Francisco, and only houses in Austin and Little Rock.</p>
+      </article>
+
+      <article class="pp-finding">
+        <strong><span data-count="1.8" data-decimals="1">1.8</span> → <span data-count="4.6" data-decimals="1">4.6</span></strong>
+        <p>average bedrooms, New York to Little Rock, at the same price.</p>
+      </article>
+
+    </section>
+
+
+    <!-- 01: HOUSES TO SCALE -->
+    <section class="pp-scale" id="scale">
+
+      <div class="pp-section-head">
+        <span class="pp-label">01 / SEE THE DIFFERENCE</span>
+        <h2>Your budget, drawn to scale.</h2>
+        <p>Each house is sized to the space your budget buys in that city. Slide to change the budget.</p>
+      </div>
+
+      <div class="pp-budget">
+        <label for="budget">
+          Budget
+          <output id="budget-value" for="budget">$1,000,000</output>
+        </label>
+        <input id="budget" type="range" min="250000" max="2000000" step="50000" value="1000000">
+        <div class="pp-budget-ends"><span>$250K</span><span>$2M</span></div>
+      </div>
+
+      <div class="pp-scale-stage">
+        <div class="pp-plan" id="plan" role="img" aria-label="Floor area by city"></div>
+        <ol class="pp-legend" id="legend"></ol>
+      </div>
+
+      <p class="pp-note">Sizes use each city's average price per square foot. Relative size only, not real floor plans.</p>
+
+    </section>
+
+
+    <!-- 02: PRICE PER SQUARE FOOT -->
+    <section class="pp-section">
+
+      <div class="pp-section-head">
+        <span class="pp-label">02 / THE MEASURE</span>
+        <h2>Price per square foot.</h2>
+        <p>Listing price ÷ living area. It puts condos and houses on the same scale: the lower it is, the more space each dollar buys.</p>
+      </div>
+
+      <div class="pp-bars" id="ppsf-chart" aria-label="Average price per square foot by city"></div>
+
+      <aside class="pp-takeaway">
+        <span>WHAT THIS MEANS</span>
+        <p>
+          New York and San Francisco cost about <strong>4× more per square foot</strong>
+          than Little Rock. In Miami and Austin, $1M still buys a family-sized house.
+        </p>
+      </aside>
+
+    </section>
+
+
+    <!-- 03: EXPLORE -->
+    <section class="pp-section pp-explore" id="explore">
+
+      <div class="pp-section-head">
+        <span class="pp-label">03 / EXPLORE</span>
+        <h2>What $1M looks like in each city.</h2>
+      </div>
+
+      <div class="pp-tabs" id="city-tabs" role="tablist" aria-label="Choose a city"></div>
+
+      <div class="pp-city" id="city-panel" role="tabpanel" aria-live="polite"></div>
+
+    </section>
+
+
+    <!-- BEHIND THE RESEARCH -->
+    <section class="pp-section pp-research" id="research">
+
+      <div class="pp-section-head">
+        <span class="pp-label">04 / BEHIND THE RESEARCH</span>
+        <h2>How it was made.</h2>
+        <p>25 real listings, 5 per city, collected Nov 28, 2026, stored in SQLite and analyzed with SQL.</p>
+      </div>
+
+      <div class="pp-accordion">
+
+        <details>
+          <summary>Method</summary>
+          <ol class="pp-steps">
+            <li>
+              <h3>Collect</h3>
+              <p>25 active listings asking $925K–$1.1M, from Redfin, Zillow, and Realtor.com.</p>
+            </li>
+            <li>
+              <h3>Structure</h3>
+              <p>A SQLite database with three related tables, keys, and checks to keep data clean.</p>
+            </li>
+            <li>
+              <h3>Analyze</h3>
+              <p>SQL joins and averages calculate price per square foot and purchasing power.</p>
+            </li>
+            <li>
+              <h3>Visualize</h3>
+              <p>Results exported to JSON and turned into the charts on this page.</p>
+            </li>
+          </ol>
+        </details>
+
+        <details>
+          <summary>Data &amp; SQL</summary>
+          <div class="pp-tech">
+
+            <div class="pp-erd" aria-label="Database structure">
+              <div class="pp-table">
+                <h4>cities</h4>
+                <div><b>PK</b> city_id</div>
+                <div>city_name</div>
+                <div>state</div>
+              </div>
+              <div class="pp-table pp-table-main">
+                <h4>properties</h4>
+                <div><b>PK</b> property_id</div>
+                <div><b>FK</b> city_id</div>
+                <div><b>FK</b> type_id</div>
+                <div>listing_price</div>
+                <div>square_feet</div>
+                <div>bedrooms · bathrooms</div>
+                <div>source_url · date_collected</div>
+              </div>
+              <div class="pp-table">
+                <h4>property_types</h4>
+                <div><b>PK</b> type_id</div>
+                <div>type_name</div>
+              </div>
+            </div>
+
+            <div class="pp-sql">
+              <span>THE KEY QUERY</span>
+<pre><code>SELECT c.city_name,
+  ROUND(AVG(p.listing_price * 1.0
+        / p.square_feet), 2) AS price_per_sqft,
+  ROUND(1000000.0 / AVG(p.listing_price * 1.0
+        / p.square_feet)) AS sqft_for_1m
+FROM properties p
+JOIN cities c ON p.city_id = c.city_id
+GROUP BY c.city_id
+ORDER BY sqft_for_1m DESC;</code></pre>
+            </div>
+
+          </div>
+        </details>
+
+        <details>
+          <summary>Why the gap exists</summary>
+          <p class="pp-accordion-intro">This data measures the gap, not its causes. Housing researchers commonly point to:</p>
+          <ul class="pp-plain-list">
+            <li><strong>Land scarcity.</strong> Dense coastal cities have little open land, so space costs more.</li>
+            <li><strong>Jobs and incomes.</strong> High-wage job centers attract buyers who can pay more.</li>
+            <li><strong>Housing type.</strong> In dense markets, $1M mostly buys condos instead of houses.</li>
+            <li><strong>Supply and zoning.</strong> Building rules affect how fast new housing keeps up with demand.</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Limitations</summary>
+          <ul class="pp-plain-list">
+            <li><strong>Small sample.</strong> Five listings per city show a pattern, not a citywide average.</li>
+            <li><strong>Asking, not sold.</strong> List prices can differ from final sale prices.</li>
+            <li><strong>One point in time.</strong> All listings were collected on a single day.</li>
+            <li><strong>Size isn't everything.</strong> Location, condition, and amenities aren't captured.</li>
+          </ul>
+        </details>
+
+      </div>
+
+      <div class="pp-files-row">
+        <span>DOWNLOAD THE DATA</span>
+        <a href="../database/price-of-place/properties.csv" download>Dataset · CSV</a>
+        <a href="../database/price-of-place/schema.sql" download>Schema · SQL</a>
+        <a href="../database/price-of-place/queries.sql" download>Queries · SQL</a>
+        <a href="../database/price-of-place/real-estate.db" download>Database · DB</a>
+        <a href="../database/price-of-place/results.json" download>Results · JSON</a>
+      </div>
+
+    </section>
+
+    <section class="case-next">
+      <a href="../work.html">
+        Explore More Projects
+        <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <h2>LET'S MAKE SOMETHING GREAT.</h2>
+
+    <div class="footer-links">
+      <a href="mailto:psfrogoso@ualr.edu">EMAIL ME ↗</a>
+      <a href="https://www.linkedin.com/in/patricia-frogoso1998/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+
+    <p>© 2026 Patricia Frogoso</p>
+  </footer>
+
+  <script src="../assets/js/price-of-place.js"></script>
+  <script src="../assets/js/price-of-place-houses.js"></script>
+  <script src="../assets/js/menu.js"></script>
+
+</body>
+</html>
