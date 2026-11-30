@@ -26,15 +26,9 @@
     "source": "OpenStreetMap Nominatim"
   },
   "3": {
-    "center_id": 3,
-    "center_name": "Anthropic-Amazon New Carlisle",
-    "address": "55001 Larrison Blvd, New Carlisle, IN 46552",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "55001 Larrison Blvd, New Carlisle, IN 46552, United States"
+    "latitude": 41.7,
+    "longitude": -86.51,
+    "accuracy": "city"
   },
   "4": {
     "center_id": 4,
@@ -75,15 +69,9 @@
     "source": "Manually assigned approximate locality"
   },
   "7": {
-    "center_id": 7,
-    "center_name": "Meta Prometheus",
-    "address": "1 Community Cir, New Albany, OH 43054",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "1 Community Cir, New Albany, OH 43054, United States"
+    "latitude": 40.08,
+    "longitude": -82.81,
+    "accuracy": "city"
   },
   "8": {
     "center_id": 8,
@@ -151,14 +139,9 @@
     "source": "OpenStreetMap Nominatim"
   },
   "13": {
-    "center_id": 13,
-    "center_name": "Google Mesa",
-    "address": "",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false
+    "latitude": 33.42,
+    "longitude": -111.83,
+    "accuracy": "city"
   },
   "14": {
     "center_id": 14,
@@ -226,37 +209,19 @@
     "source": "Manually assigned approximate locality"
   },
   "19": {
-    "center_id": 19,
-    "center_name": "Meta Rosemount",
-    "address": "1772-2396 145th St, Rosemount, MN 55068, USA",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "1772-2396 145th St, Rosemount, MN 55068, USA, United States"
+    "latitude": 44.74,
+    "longitude": -93.13,
+    "accuracy": "city"
   },
   "20": {
-    "center_id": 20,
-    "center_name": "Amazon Madison Mega Site",
-    "address": "Amazon Data Services Inc, Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "Amazon Data Services Inc, Madison Mega Site Nissan Parkway and Highway 22 Canton, Mississippi Madison County, United States"
+    "latitude": 32.61,
+    "longitude": -90.04,
+    "accuracy": "city"
   },
   "21": {
-    "center_id": 21,
-    "center_name": "Google Bristow",
-    "address": "13001 Rollins Ford Road, Bristow, VA 20136",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "13001 Rollins Ford Road, Bristow, VA 20136, United States"
+    "latitude": 38.72,
+    "longitude": -77.54,
+    "accuracy": "city"
   },
   "22": {
     "center_id": 22,
@@ -272,25 +237,14 @@
     "source": "OpenStreetMap Nominatim"
   },
   "23": {
-    "center_id": 23,
-    "center_name": "Meta Jeffersonville",
-    "address": "500 8th St, Jeffersonville, IN 47130, USA",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "500 8th St, Jeffersonville, IN 47130, USA, United States"
+    "latitude": 38.28,
+    "longitude": -85.74,
+    "accuracy": "city"
   },
   "24": {
-    "center_id": 24,
-    "center_name": "Google Kansas City East",
-    "address": "",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false
+    "latitude": 39.1,
+    "longitude": -94.58,
+    "accuracy": "city"
   },
   "25": {
     "center_id": 25,
@@ -345,15 +299,9 @@
     "source": "OpenStreetMap Nominatim"
   },
   "29": {
-    "center_id": 29,
-    "center_name": "QTS Richmond 2",
-    "address": "6030–6070 Technology Blvd, Sandston, VA 23150",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "6030–6070 Technology Blvd, Sandston, VA 23150, United States"
+    "latitude": 37.52,
+    "longitude": -77.32,
+    "accuracy": "city"
   },
   "30": {
     "center_id": 30,
@@ -369,48 +317,24 @@
     "source": "OpenStreetMap Nominatim"
   },
   "31": {
-    "center_id": 31,
-    "center_name": "QTS Richmond 3",
-    "address": "3525–3543 Portugee Rd, Sandston, VA 23150",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "3525–3543 Portugee Rd, Sandston, VA 23150, United States"
+    "latitude": 37.5,
+    "longitude": -77.3,
+    "accuracy": "city"
   },
   "32": {
-    "center_id": 32,
-    "center_name": "Meta Montgomery",
-    "address": "Co Rd 42, Montgomery, AL 36105, USA",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "Co Rd 42, Montgomery, AL 36105, USA, United States"
+    "latitude": 32.37,
+    "longitude": -86.3,
+    "accuracy": "city"
   },
   "33": {
-    "center_id": 33,
-    "center_name": "Meta Kuna",
-    "address": "601 Kuna Mora Rd,  Kuna ID 83634",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "601 Kuna Mora Rd,  Kuna ID 83634, United States"
+    "latitude": 43.49,
+    "longitude": -116.42,
+    "accuracy": "city"
   },
   "34": {
-    "center_id": 34,
-    "center_name": "Meta Cheyenne",
-    "address": "Cheyenne, WY 82007, USA",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "Cheyenne, WY 82007, USA, United States"
+    "latitude": 41.14,
+    "longitude": -104.82,
+    "accuracy": "city"
   },
   "35": {
     "center_id": 35,
@@ -426,37 +350,19 @@
     "source": "OpenStreetMap Nominatim"
   },
   "36": {
-    "center_id": 36,
-    "center_name": "Meta Huntsville",
-    "address": "5400 Prosperity Dr NW, Toney, AL",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "5400 Prosperity Dr NW, Toney, AL, United States"
+    "latitude": 34.82,
+    "longitude": -86.66,
+    "accuracy": "city"
   },
   "37": {
-    "center_id": 37,
-    "center_name": "Coreweave Helios",
-    "address": "984 County Road 112, Afton, TX 79220",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "984 County Road 112, Afton, TX 79220, United States"
+    "latitude": 33.77,
+    "longitude": -100.82,
+    "accuracy": "city"
   },
   "38": {
-    "center_id": 38,
-    "center_name": "Microsoft Project Osmium",
-    "address": "5855 SW Kerry St, Cumming, IA 50061",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "5855 SW Kerry St, Cumming, IA 50061, United States"
+    "latitude": 41.48,
+    "longitude": -93.76,
+    "accuracy": "city"
   },
   "39": {
     "center_id": 39,
@@ -472,26 +378,14 @@
     "source": "Manually assigned approximate locality"
   },
   "40": {
-    "center_id": 40,
-    "center_name": "Meta Eagle Mountain",
-    "address": "1275 N Community Cir, Eagle Mountain, UT 84005",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "1275 N Community Cir, Eagle Mountain, UT 84005, United States"
+    "latitude": 40.31,
+    "longitude": -112.01,
+    "accuracy": "city"
   },
   "41": {
-    "center_id": 41,
-    "center_name": "Meta Aiken",
-    "address": "7601 State Hwy 105, Trenton, SC 29847, USA",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "7601 State Hwy 105, Trenton, SC 29847, USA, United States"
+    "latitude": 33.74,
+    "longitude": -81.84,
+    "accuracy": "city"
   },
   "42": {
     "center_id": 42,
@@ -507,14 +401,9 @@
     "source": "OpenStreetMap Nominatim"
   },
   "43": {
-    "center_id": 43,
-    "center_name": "Google Storey County",
-    "address": "",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false
+    "latitude": 39.55,
+    "longitude": -119.45,
+    "accuracy": "city"
   },
   "44": {
     "center_id": 44,
@@ -582,15 +471,9 @@
     "source": "Manually assigned approximate locality"
   },
   "49": {
-    "center_id": 49,
-    "center_name": "Google Arcola",
-    "address": "42575 Arcola Blvd, Sterling, VA 20166",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "42575 Arcola Blvd, Sterling, VA 20166, United States"
+    "latitude": 38.96,
+    "longitude": -77.52,
+    "accuracy": "city"
   },
   "50": {
     "center_id": 50,
@@ -606,26 +489,14 @@
     "source": "OpenStreetMap Nominatim"
   },
   "51": {
-    "center_id": 51,
-    "center_name": "Google Papillion",
-    "address": "14651-15249 Gold Coast Rd 68138 Papillion Nebraska, USA",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "14651-15249 Gold Coast Rd 68138 Papillion Nebraska, USA, United States"
+    "latitude": 41.13,
+    "longitude": -96.1,
+    "accuracy": "city"
   },
   "52": {
-    "center_id": 52,
-    "center_name": "Meta Gallatin",
-    "address": "1 Meta Lp, Gallatin, TN 37066",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "1 Meta Lp, Gallatin, TN 37066, United States"
+    "latitude": 36.39,
+    "longitude": -86.45,
+    "accuracy": "city"
   },
   "53": {
     "center_id": 53,
@@ -641,26 +512,14 @@
     "source": "OpenStreetMap Nominatim"
   },
   "54": {
-    "center_id": 54,
-    "center_name": "Meta Sarpy",
-    "address": "14436-14998 Fairview Rd, Springfield, NE 68059, USA",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "14436-14998 Fairview Rd, Springfield, NE 68059, USA, United States"
+    "latitude": 41.08,
+    "longitude": -96.13,
+    "accuracy": "city"
   },
   "55": {
-    "center_id": 55,
-    "center_name": "CoreWeave Chester VA",
-    "address": "1401 Meadowville Technology Parkway, Chester, VA",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "1401 Meadowville Technology Parkway, Chester, VA, United States"
+    "latitude": 37.36,
+    "longitude": -77.42,
+    "accuracy": "city"
   },
   "56": {
     "center_id": 56,
@@ -727,15 +586,9 @@
     "source": "OpenStreetMap Nominatim"
   },
   "61": {
-    "center_id": 61,
-    "center_name": "Microsoft SAT40",
-    "address": "15000 Lambda Drive, San Antonio, TX 78245",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "15000 Lambda Drive, San Antonio, TX 78245, United States"
+    "latitude": 29.4,
+    "longitude": -98.69,
+    "accuracy": "city"
   },
   "62": {
     "center_id": 62,
@@ -779,13 +632,13 @@
   "65": {
     "center_id": 65,
     "center_name": "CoreWeave Norway",
-    "address": "Stølevegen 39, 4715 Øvrebø, Norway",
+    "address": "St\u00f8levegen 39, 4715 \u00d8vreb\u00f8, Norway",
     "country": "Norway",
     "latitude": 58.31,
     "longitude": 7.83,
     "accuracy": "approximate_locality",
     "verified": false,
-    "query": "Stølevegen 39, 4715 Øvrebø, Norway, Norway",
+    "query": "St\u00f8levegen 39, 4715 \u00d8vreb\u00f8, Norway, Norway",
     "matched_address": "Ovrebo, Norway",
     "source": "Manually assigned approximate locality"
   },
@@ -866,14 +719,14 @@
   },
   "72": {
     "center_id": 72,
-    "center_name": "Mistral Bruyères-le-Châtel",
-    "address": "2 Rue de la Libération, 91680",
+    "center_name": "Mistral Bruy\u00e8res-le-Ch\u00e2tel",
+    "address": "2 Rue de la Lib\u00e9ration, 91680",
     "country": "France",
     "latitude": 48.59,
     "longitude": 2.19,
     "accuracy": "approximate_locality",
     "verified": false,
-    "query": "2 Rue de la Libération, 91680, France",
+    "query": "2 Rue de la Lib\u00e9ration, 91680, France",
     "matched_address": "Bruyeres-le-Chatel, France",
     "source": "Manually assigned approximate locality"
   },
@@ -932,26 +785,20 @@
   "77": {
     "center_id": 77,
     "center_name": "Nscale Keflavik",
-    "address": "Valhallarbraut 868, 262 Reykjanesbær, Iceland",
+    "address": "Valhallarbraut 868, 262 Reykjanesb\u00e6r, Iceland",
     "country": "Iceland",
     "latitude": 64.0,
     "longitude": -22.56,
     "accuracy": "approximate_locality",
     "verified": false,
-    "query": "Valhallarbraut 868, 262 Reykjanesbær, Iceland, Iceland",
+    "query": "Valhallarbraut 868, 262 Reykjanesb\u00e6r, Iceland, Iceland",
     "matched_address": "Reykjanesbaer, Iceland",
     "source": "Manually assigned approximate locality"
   },
   "78": {
-    "center_id": 78,
-    "center_name": "Anthropic Abernathy",
-    "address": "1414 Farm to Market Rd 54, Abernathy, TX 79311",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "1414 Farm to Market Rd 54, Abernathy, TX 79311, United States"
+    "latitude": 33.83,
+    "longitude": -101.84,
+    "accuracy": "city"
   },
   "79": {
     "center_id": 79,
@@ -964,15 +811,9 @@
     "verified": false
   },
   "80": {
-    "center_id": 80,
-    "center_name": "Anthropic River Bend",
-    "address": "PM7P+P3, St. Francisville, LA 70775",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "PM7P+P3, St. Francisville, LA 70775, United States"
+    "latitude": 30.78,
+    "longitude": -91.38,
+    "accuracy": "city"
   },
   "81": {
     "center_id": 81,
@@ -988,15 +829,9 @@
     "source": "OpenStreetMap Nominatim"
   },
   "82": {
-    "center_id": 82,
-    "center_name": "CoreWeave Muskogee OK",
-    "address": "1525 W 43rd St S, Muskogee, OK 74401, USA",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "1525 W 43rd St S, Muskogee, OK 74401, USA, United States"
+    "latitude": 35.7,
+    "longitude": -95.39,
+    "accuracy": "city"
   },
   "83": {
     "center_id": 83,
@@ -1014,26 +849,20 @@
   "84": {
     "center_id": 84,
     "center_name": "EcoDataCenter 2",
-    "address": "Kvarnsvedsvägen 420, 784 66 Borlänge, Sweden",
+    "address": "Kvarnsvedsv\u00e4gen 420, 784 66 Borl\u00e4nge, Sweden",
     "country": "Sweden",
     "latitude": 60.49,
     "longitude": 15.43,
     "accuracy": "approximate_locality",
     "verified": false,
-    "query": "Kvarnsvedsvägen 420, 784 66 Borlänge, Sweden, Sweden",
+    "query": "Kvarnsvedsv\u00e4gen 420, 784 66 Borl\u00e4nge, Sweden, Sweden",
     "matched_address": "Borlange, Sweden",
     "source": "Manually assigned approximate locality"
   },
   "85": {
-    "center_id": 85,
-    "center_name": "Goodnight",
-    "address": "10001 Lima Rd, Claude, TX 79019",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "10001 Lima Rd, Claude, TX 79019, United States"
+    "latitude": 35.11,
+    "longitude": -101.36,
+    "accuracy": "city"
   },
   "86": {
     "center_id": 86,
@@ -1062,15 +891,9 @@
     "source": "OpenStreetMap Nominatim"
   },
   "88": {
-    "center_id": 88,
-    "center_name": "Meta Bowling Green",
-    "address": "12356 Middleton Pike, Bowling Green, OH 43402",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "12356 Middleton Pike, Bowling Green, OH 43402, United States"
+    "latitude": 41.37,
+    "longitude": -83.65,
+    "accuracy": "city"
   },
   "89": {
     "center_id": 89,
@@ -1098,56 +921,29 @@
     "source": "Manually assigned approximate locality"
   },
   "91": {
-    "center_id": 91,
-    "center_name": "OpenAI Stargate Lordstown",
-    "address": "2300 Hallock Young Rd, Warren, OH 44481",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "2300 Hallock Young Rd, Warren, OH 44481, United States"
+    "latitude": 41.17,
+    "longitude": -80.86,
+    "accuracy": "city"
   },
   "92": {
-    "center_id": 92,
-    "center_name": "OpenAI Stargate Michigan",
-    "address": "",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false
+    "latitude": 42.17,
+    "longitude": -83.78,
+    "accuracy": "city"
   },
   "93": {
-    "center_id": 93,
-    "center_name": "OpenAI Stargate Milam",
-    "address": "",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false
+    "latitude": 30.66,
+    "longitude": -97.0,
+    "accuracy": "city"
   },
   "94": {
-    "center_id": 94,
-    "center_name": "OpenAI Stargate New Mexico",
-    "address": "",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false
+    "latitude": 31.86,
+    "longitude": -106.68,
+    "accuracy": "city"
   },
   "95": {
-    "center_id": 95,
-    "center_name": "OpenAI Stargate Shackelford",
-    "address": "175 Private Road 1604, Abilene, TX 79601, Shackelford County",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false,
-    "query": "175 Private Road 1604, Abilene, TX 79601, Shackelford County, United States"
+    "latitude": 32.72,
+    "longitude": -99.4,
+    "accuracy": "city"
   },
   "96": {
     "center_id": 96,
@@ -1163,14 +959,9 @@
     "source": "Manually assigned approximate locality"
   },
   "97": {
-    "center_id": 97,
-    "center_name": "OpenAI Stargate Wisconsin",
-    "address": "",
-    "country": "United States",
-    "latitude": null,
-    "longitude": null,
-    "accuracy": "unlocated",
-    "verified": false
+    "latitude": 43.39,
+    "longitude": -87.88,
+    "accuracy": "city"
   },
   "98": {
     "center_id": 98,
