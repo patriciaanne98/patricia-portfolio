@@ -1354,3 +1354,98 @@ button.ai-share-name:hover { text-decoration: underline; }
 }
 
 .ai-compare-line strong { color: var(--accent); font-weight: 800; }
+
+
+/* ---------- Data tab: sample queries ---------- */
+
+.ai-queries-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 36px 0 6px;
+}
+
+.ai-queries { display: grid; gap: 12px; margin: 18px 0 32px; }
+
+.ai-queries details {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 20px;
+}
+
+.ai-queries summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--text);
+  padding: 18px 0;
+}
+
+.ai-queries summary:hover { color: var(--accent); }
+.ai-queries details[open] summary { color: var(--accent); }
+.ai-queries .ai-note { margin: 0 0 14px; }
+
+.ai-queries pre {
+  margin: 0 0 20px;
+  padding: 18px 20px;
+  background: var(--ink);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.ai-queries code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--soft);
+  white-space: pre;
+}
+
+
+
+/* ---------- Data tab: sample queries ---------- */
+
+.ai-queries-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 36px 0 6px;
+}
+
+.ai-queries { display: grid; gap: 12px; margin: 18px 0 32px; }
+
+.ai-queries details {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 20px;
+}
+
+.ai-queries summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--text);
+  padding: 18px 0;
+}
+
+.ai-queries summary:hover { color: var(--accent); }
+.ai-queries details[open] summary { color: var(--accent); }
+.ai-queries .ai-note { margin: 0 0 14px; }
+
+.ai-queries pre {
+  margin: 0 0 20px;
+  padding: 18px 20px;
+  background: var(--ink);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.ai-queries code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--soft);
+  white-space: pre;
+}

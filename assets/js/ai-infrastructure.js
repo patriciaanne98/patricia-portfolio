@@ -1044,6 +1044,51 @@ function renderData() {
         <li><strong>chips</strong> and <strong>center_chips</strong>: which chip models each site uses</li>
         <li><strong>timelines</strong>: power and building estimates over time</li>
       </ul>
+            <h5 class="ai-queries-title">Sample queries</h5>
+      <p>Three questions this page answers, written in SQL. Click one to see the query.</p>
+      <div class="ai-queries">
+        <details>
+          <summary>Which companies own the most AI power?</summary>
+          <p class="ai-note">Adds up the power of every site each company owns, then ranks them. This is the "Who owns the power?" chart on the Who? tab.</p>
+          <pre><code>SELECT co.company_name AS owner,
+       COUNT(*) AS sites,
+       ROUND(SUM(dc.power_mw)) AS total_mw
+FROM company_roles cr
+JOIN companies co ON co.company_id = cr.company_id
+JOIN data_centers dc ON dc.center_id = cr.center_id
+WHERE cr.role = 'Owner'
+GROUP BY co.company_name
+ORDER BY total_mw DESC
+LIMIT 10;</code></pre>
+        </details>
+        <details>
+          <summary>Which AI companies run inside someone else's building?</summary>
+          <p class="ai-note">Joins the roles table to itself to match each site's AI company with its owner, and keeps only the pairs where they're different. This is "Who uses whose buildings?"</p>
+          <pre><code>SELECT u.company_name AS ai_company,
+       o.company_name AS building_owner,
+       COUNT(*) AS sites
+FROM company_roles ur
+JOIN company_roles orl ON orl.center_id = ur.center_id AND orl.role = 'Owner'
+JOIN companies u ON u.company_id = ur.company_id
+JOIN companies o ON o.company_id = orl.company_id
+WHERE ur.role = 'User'
+  AND ur.company_id &lt;&gt; orl.company_id
+GROUP BY u.company_name, o.company_name
+ORDER BY sites DESC;</code></pre>
+        </details>
+        <details>
+          <summary>How much of the power is in each country?</summary>
+          <p class="ai-note">Groups sites by country and works out each one's share of the total. This is where the "84% in the United States" number comes from.</p>
+          <pre><code>SELECT country,
+       COUNT(*) AS sites,
+       ROUND(SUM(power_mw)) AS total_mw,
+       ROUND(100.0 * SUM(power_mw) /
+         (SELECT SUM(power_mw) FROM data_centers), 1) AS pct_of_power
+FROM data_centers
+GROUP BY country
+ORDER BY total_mw DESC;</code></pre>
+        </details>
+      </div>
       <p class="ai-files">
         ${['ai-infrastructure.db', 'schema.sql', 'queries.sql', 'results.json']
           .map(f => `<a href="${BASE + f}" download>${f} ↓</a>`).join('')}
