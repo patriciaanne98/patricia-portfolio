@@ -1449,3 +1449,7 @@ button.ai-share-name:hover { text-decoration: underline; }
   color: var(--soft);
   white-space: pre;
 }
+
+/* ---------- "Not reported" values ---------- */
+
+.ai-na { font-style: normal; font-size: 0.6em; font-weight: 600; color: var(--soft); }

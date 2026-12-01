@@ -38,6 +38,8 @@ const sum = (list, key) =>
   list.reduce((total, item) => total + (Number(item[key]) || 0), 0);
 
 // Turn MW of capacity into "homes" for a year at a given load.
+const hasPower = c => Number(c.power_mw) > 0;
+
 const homesFor = (mw, loadPct = DEFAULT_LOAD) =>
   (mw * (loadPct / 100) * 8760) / HOME_MWH_PER_YEAR;
 
@@ -90,6 +92,7 @@ function placeOf(center) {
     return `${city}, ${state}`;
   }
   if (parts.length >= 2) return `${parts[parts.length - 2]}, ${center.country}`;
+  if (center.country === 'United States') return 'the United States';
   return center.country || 'Location not recorded';
 }
 
@@ -137,6 +140,10 @@ function storyOf(c) {
   const usedBy = users.length
     ? ` It is used by ${users.slice(0, 3).join(', ')}${users.length > 3 ? ' and others' : ''}.`
     : '';
+  if (!hasPower(c)) {
+    return `${c.center_name} is in ${placeOf(c)} and is owned by ${ownerOf(c)}.${usedBy} ` +
+      `Its power hasn't been reported yet, usually because it's still planned or in early construction.`;
+  }
   return `${c.center_name} is in ${placeOf(c)} and is owned by ${ownerOf(c)}.${usedBy} ` +
     `At about ${fmt(c.power_mw)} MW, running at ${DEFAULT_LOAD}% for a year, it would use ` +
     `roughly as much electricity as ${fmtK(homesFor(c.power_mw))} U.S. homes.`;
@@ -241,19 +248,21 @@ function renderIntro() {
     <div class="ai-takeaways">
       <article>
         <span>01 · WHERE</span>
-        <p><strong>${fmt(usMW / totalMW * 100)}%</strong> of the tracked power is in the United States.
-        ${topState !== '—' ? `${topState} has the most sites (${topStateN}).` : ''}</p>
+        <p><strong>${fmt(usMW / totalMW * 100)}%</strong>
+        of the tracked power is in the United States.
+        ${topState !== '—' ? `${STATE_NAMES[topState] || topState} has the most sites, with ${topStateN}.` : ''}</p>
       </article>
       <article>
         <span>02 · WHO</span>
-        <p><strong>${esc(topOwner)}</strong> owns the most capacity (${fmt(topOwnerMW)} MW).
-        In ${rentedOut} sites, a different company's AI runs inside.</p>
+        <p><strong>${esc(topOwner)}</strong>
+        owns the most power, about ${fmt(topOwnerMW)} MW. At ${rentedOut} sites, the AI running
+        inside belongs to a different company than the building.</p>
       </article>
       <article>
         <span>03 · HOW BIG</span>
-        <p>The largest, <strong>${esc(biggest.center_name)}</strong>, is about
-        ${fmt(biggest.power_mw)} MW, enough electricity for roughly
-        ${fmtK(homesFor(biggest.power_mw))} homes.</p>
+        <p><strong>${esc(biggest.center_name)}</strong>
+        is the largest site at about ${fmt(biggest.power_mw)} MW, enough electricity for
+        roughly ${fmtK(homesFor(biggest.power_mw))} homes.</p>
       </article>
     </div>
 
@@ -379,10 +388,10 @@ function profileHTML(c) {
       <p class="ai-story">${esc(storyOf(c))}</p>
 
       <div class="ai-profile-stats">
-        <div><strong>${fmt(c.power_mw)} MW</strong><span>power capacity</span></div>
-        <div><strong>${fmtK(homesFor(c.power_mw))}</strong><span>homes' worth of electricity per year</span></div>
-        <div><strong>${fmt(c.h100_equivalents / 1000)}K</strong><span>H100-equivalent chips</span></div>
-        <div><strong>$${fmt(c.capital_cost_billions, 1)}B</strong><span>estimated cost (2025 USD)</span></div>
+        <div><strong>${hasPower(c) ? `${fmt(c.power_mw)} MW` : '<em class="ai-na">Not reported</em>'}</strong><span>power capacity</span></div>
+        <div><strong>${hasPower(c) ? fmtK(homesFor(c.power_mw)) : '<em class="ai-na">Not reported</em>'}</strong><span>homes' worth of electricity per year</span></div>
+        <div><strong>${c.h100_equivalents > 0 ? `${fmt(c.h100_equivalents / 1000)}K` : '<em class="ai-na">Not reported</em>'}</strong><span>H100-equivalent chips</span></div>
+        <div><strong>${c.capital_cost_billions > 0 ? `$${fmt(c.capital_cost_billions, 1)}B` : '<em class="ai-na">Not reported</em>'}</strong><span>estimated cost (2025 USD)</span></div>
       </div>
 
       <dl class="ai-profile-list">
@@ -570,7 +579,7 @@ async function renderMap() {
       <strong>${esc(c.center_name)}</strong>
       <span>${esc(placeOf(c))}</span>
       <span>Owner: ${esc(ownerOf(c))}</span>
-      <span>${fmt(c.power_mw)} MW · ≈ ${fmtK(homesFor(c.power_mw))} homes</span>
+      <span>${hasPower(c) ? `${fmt(c.power_mw)} MW · ≈ ${fmtK(homesFor(c.power_mw))} homes` : 'Power not reported yet'}</span>
       <em>Click for the full profile</em>
     `;
     const box = wrap.getBoundingClientRect();
@@ -621,7 +630,7 @@ async function renderMap() {
               <i style="background:${colorOf(c)}"></i>
               <span class="ai-top-name">${esc(c.center_name)}</span>
               <span class="ai-top-meta">${esc(placeOf(c))} · ${esc(ownerOf(c))}</span>
-              <strong>${fmt(c.power_mw)} MW</strong>
+              <strong>${hasPower(c) ? `${fmt(c.power_mw)} MW` : '—'}</strong>
             </button>
           </li>`).join('')
       : '<li class="ai-empty">No sites in this part of the map.</li>';
@@ -799,7 +808,7 @@ function renderCompanies() {
 
 function renderEnergy() {
   const sorted = [...centers].sort((a, b) => b.power_mw - a.power_mw);
-  const start = selected ? String(selected.center_id) : 'all';
+  const start = selected && hasPower(selected) ? String(selected.center_id) : 'all';
 
   $('panel').innerHTML = `
     ${tabIntro('How much electricity does AI use?',
@@ -811,7 +820,7 @@ function renderEnergy() {
         <span>1 · Pick a data center</span>
         <select id="facility">
           <option value="all">All ${centers.length} data centers combined</option>
-          ${sorted.map(c => `<option value="${c.center_id}" ${String(c.center_id) === start ? 'selected' : ''}>
+          ${sorted.filter(hasPower).map(c => `<option value="${c.center_id}" ${String(c.center_id) === start ? 'selected' : ''}>
             ${esc(c.center_name)} (${fmt(c.power_mw)} MW)</option>`).join('')}
         </select>
         <span class="ai-quick">
@@ -892,7 +901,7 @@ function renderEnergy() {
     const line = $('energyCompareLine');
     if (line) {
       line.innerHTML =
-        `<strong>${esc(label)}</strong> uses about as much electricity as ` +
+        `<strong>${esc(label)}</strong> ${site ? 'uses' : 'use'} about as much electricity as ` +
         `<strong>${fmtK(homes)} homes</strong>. That's ${compare}.`;
     }
 
@@ -961,7 +970,9 @@ function renderGrowth() {
     </section>
 
     <p class="ai-note">Each site keeps its last known estimate until a newer one appears. Missing
-      records aren't counted as zero, and dates aren't evenly spaced.</p>
+      records aren't counted as zero, and dates aren't evenly spaced. These totals come from Epoch's
+      timeline estimates, which include sites still being built, so they can be higher than the
+      ${fmt(sum(centers, 'power_mw') / 1000, 1)} GW headline number.</p>
   `;
 
   // position "Today" label roughly where today falls
@@ -1111,7 +1122,7 @@ ORDER BY total_mw DESC;</code></pre>
           <small>${esc(placeOf(c))}</small></td>
         <td>${esc(ownerOf(c))}</td>
         <td>${esc(namesFor(c, 'User').join(', ') || '—')}</td>
-        <td class="num">${fmt(c.power_mw)} MW</td>
+        <td class="num">${hasPower(c) ? `${fmt(c.power_mw)} MW` : '—'}</td>
       </tr>`).join('');
 
     $('dataProfile').innerHTML = profileHTML(selected);
